@@ -19,3 +19,6 @@ Leftover pence go one each to participants in ascending user ID order, so shares
 
 ## 2026-12-15: Money as integer pence
 Floating point can't represent decimal money exactly, so amounts are stored and calculated as integer pence. Single currency (GBP) in v1.
+
+## 2026-12-16: Prefer alpine over trixie for psql docker image
+Trying to save space on Mac, minor behavioural differences non-issue for portfolio project, prefer lower disk space.

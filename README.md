@@ -16,4 +16,6 @@ Java 25, Spring Boot, Gradle, Postgres, Spring Security, JPA, Flyway, JWT, React
 ![Database schema](docs/schema.svg)
 
 ## Running locally
-Coming soon.
+1. Copy `.env.example` to `.env` and set variables
+2. Run `docker compose up -d`
+3. Stop with `docker compose down` (add `-v` to wipe data)
