@@ -1,0 +1,16 @@
+services:
+
+  db:
+    image: postgres:19-alpine3.25
+    container_name: expense-splitter-db
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: expense-splitter
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
