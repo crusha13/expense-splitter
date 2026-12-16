@@ -61,6 +61,7 @@ Acceptance criteria:
 - Blank display name returns 400
 - API never returns password or hash
 - Emails lower case when sent
+- Email longer than 255 chars returns 400
 
 ### US-2: Login
 As a user I want to log in with my information so I can access my groups. 

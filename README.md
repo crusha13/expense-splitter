@@ -12,5 +12,8 @@ Built with Spring Boot, Postgres and React.
 ## Tech stack
 Java 25, Spring Boot, Gradle, Postgres, Spring Security, JPA, Flyway, JWT, React
 
+## Architecture
+![Database schema](docs/schema.svg)
+
 ## Running locally
 Coming soon.
