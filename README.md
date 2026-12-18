@@ -20,3 +20,6 @@ Java 25, Spring Boot, Gradle, Postgres, Spring Security, JPA, Flyway, JWT, React
 2. Run `docker compose up -d`
 3. Stop with `docker compose down` (add `-v` to wipe data)
 4. `./gradlew bootRun` in terminal from `backend/` (`.env` should be loaded via `spring.config.import` in `backend/src/main/resources/application.yaml`)
+
+### Running the tests (optional)
+Run `./gradlew test` from `backend/`.
