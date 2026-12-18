@@ -13,3 +13,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+
+  web:
+    error:
+      include-stacktrace: never

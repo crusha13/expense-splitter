@@ -7,7 +7,8 @@ Last updated: 2026-12-15
 People in a group lose track of who owes whom when sharing costs.
 
 ## 2. Goal
-The app will let a user create or join a group, where expenses are logged. The app will find who owes whom when sharing costs and the quickest way to settle debts.
+The app will let a user create or join a group, where expenses are logged.
+The app will find who owes whom when sharing costs and the quickest way to settle debts.
 
 ## 3. Tech Stack
 Java 25, Spring Boot, Gradle, Postgres, Spring Security, JPA, Flyway, JWT, React
@@ -41,7 +42,10 @@ Java 25, Spring Boot, Gradle, Postgres, Spring Security, JPA, Flyway, JWT, React
 - Editing display name or email
 
 ## 5. Users and Permissions
-For friends, couples, housemates. Users must have an account. Any user can create a group and invite people, but only users inside a group can see that group and its expenses. Any user can create a group and add members. Only group members can see group, group details and expenses. Members added by existing member using registered email. No invitation email. Display names are not unique, just accessible labels. Users identified by user ID in API responses.
+For friends, couples, housemates. Users must have an account. Any user can create a group and invite people,
+but only users inside a group can see that group and its expenses. Any user can create a group and add members.
+Only group members can see group, group details and expenses. Members added by existing member using registered email.
+No invitation email. Display names are not unique, just accessible labels. Users identified by user ID in API responses.
 
 ## 6. User Stories
 
@@ -115,7 +119,8 @@ Acceptance criteria:
 - Amount zero or negative returns 400
 - Amount with more than 2 decimal places returns 400
 - Amount greater than £10,000 returns 400
-- Total is divided equally among participants in pence; leftover pence go one each to participants in ascending user ID order
+- Total is divided equally among participants in pence;
+leftover pence go one each to participants in ascending user ID order
 - Shares always sum exactly to the total (£1.00 among 3 = 34p, 33p, 33p)
 - Zero participants returns 400
 - A participant who is not a group member returns 400
@@ -143,7 +148,8 @@ Acceptance criteria:
 - Each entry contains user ID, display name and balance; no email
 
 ### US-7: Settle up
-As a group member I want to view a suggested set of payments that settles the group's debts, so everyone is square with as few payments as possible.
+As a group member I want to view a suggested set of payments that settles the group's debts,
+so everyone is square with as few payments as possible.
 
 Acceptance criteria:
 - A member requesting the plan with a valid token returns 200 with list of payments
@@ -186,24 +192,61 @@ Acceptance criteria:
 - Only group members can change or view it
 - Error responses do not include stack traces or Java details
 
-### API 
-- 400 validation failure or broken rule
-- 401 missing, or invalid token, or wrong login credentials
-- 403 logged in but not allowed (not a group member)
-- 404 resource doesn't exist (group or user)
-- 409 conflict with existing data (duplicate fields or already a member)
-- All errors return JSON shape: status, message, optional field errors
-- Emails are matched case-insensitive; display names not unique
-
 ### Quality
 - Split and settle logic have unit tests
 - Each endpoint has tests for success path and failure paths
 - Project builds and tests CI on every push
 
-## 8. Definition of done
+## 8. API Contract
+### Status codes
+- 400 validation failure or broken rule (also malformed JSON)
+- 401 missing, or invalid token, or wrong login credentials
+- 403 logged in but not allowed (not a group member)
+- 404 resource doesn't exist (group or user), or unknown URL
+- 409 conflict with existing data (duplicate fields or already a member)
+- 500 unexpected server error
+- Emails are matched case-insensitive; display names not unique
+
+### Error response format
+All errors return JSON with this format:
+
+| Field | Type | Notes |
+|:---:|:---:|:---:|
+|`status`|`int`|Same val as HTTP status code|
+|`message`|`String`|Contains safe error description|
+|`fieldErrors`|`List<FieldViolation>`|Optional list of fields violating the expected value|
+|`FieldViolation`|`String name`, `String message`|Problem field and explanation of why|
+
+### Example responses
+#### Validation failure (400):
+```json
+{
+  "status": 400,
+  "message": "Validation failed",
+  "fieldErrors": [
+    { "field": "name", "message": "Name cannot be blank" }
+  ]
+}
+```
+
+#### Not found error (404):
+```json
+{
+  "status": 404,
+  "message": "Group not found",
+}
+```
+
+### Error rules
+- Responses never contain stack traces, class names or internals
+- Unexpected errors return fixed messages; details only logged server-side
+- `fieldErrors` is omitted entirely (not empty) when there are none
+- Malformed JSON returns 400 without `fieldErrors` as there are no fields to identify
+
+## 9. Definition of done
 Works E2E, has tests, docs updated, green CI badge
 
-## 9. Open Questions
+## 10. Open Questions
 ### Resolved
 - Should there be a limit on groups per user? *won't have*
 - Should a non-member get 403 or 404 when requesting a group? *US-3*
