@@ -63,3 +63,9 @@ Tests the handler without real database or endpoints. Test config must not be de
 
 ## 2026-12-18: Move API out of NFR and make its own section
 Make API contract its own section 8 instead of a subsection of section 7 for clarity.
+
+## 2026-12-19: Testcontainers over H2
+Chose Testcontainers over H2 as it mimics a production PostgreSQL database in a production environment.
+
+## 2026-12-19: Include column restrictions in JPA entity
+Included column restrictions in JPA entities to make it clear what the restrictions are without looking at schema.
