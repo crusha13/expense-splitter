@@ -205,7 +205,6 @@ Acceptance criteria:
 - 404 resource doesn't exist (group or user), or unknown URL
 - 409 conflict with existing data (duplicate fields or already a member)
 - 500 unexpected server error
-- Emails are matched case-insensitive; display names not unique
 
 ### Error response format
 All errors return JSON with this format:
